@@ -254,6 +254,22 @@
     background: rgb(76 76 73);
   }
 
+  .rover-trail::before,
+  .rover-trail::after {
+    content: "";
+    position: absolute;
+    inset: 0 29%;
+    border-inline: 2px dashed rgb(var(--steel) / 0.45);
+  }
+
+  .rover-trail::after {
+    border: 0;
+    background: repeating-linear-gradient(rgb(var(--steel-deep)) 0 4px, transparent 4px 7px);
+    mask: linear-gradient(black, black) left / 22% 100% no-repeat,
+      linear-gradient(black, black) right / 22% 100% no-repeat;
+    clip-path: inset(0 0 calc(100% - var(--distance, 0px)));
+  }
+
   .ruler-ticks {
     background-image: linear-gradient(rgb(var(--ink)) 1px, transparent 1px),
       linear-gradient(rgb(var(--ink)) 1px, transparent 1px);

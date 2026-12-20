@@ -108,7 +108,7 @@ const menuItems: Record<string, string> = {
 const sections: Record<string, string> = {
   about: "Jumps to About: who I am, plus two offers I'm serious about.",
   projects: "Jumps to Projects, where the apps live.",
-  experience: "Jumps to Experience, a Finder list of the places I've worked.",
+  experience: "Jumps to my robotics and iOS work. A tiny Hido follows you down the timeline.",
   contact: "Jumps to Contact, at the bottom, where the big email button lives.",
 };
 
@@ -135,12 +135,6 @@ const filters: Record<string, string> = {
 const stamps: Record<string, string> = {
   "open source": "A rubber stamp. Open source means the code is on GitHub for anyone to read, fork or judge.",
   live: "A rubber stamp. Live means it's running on the web right now, nothing to install.",
-};
-
-const columns: Record<string, string> = {
-  name: "Sorts the list by employer. Click again to flip the order, Finder-style.",
-  kind: "Sorts by role. Click again to reverse it.",
-  "date modified": "Sorts by start date, newest first. Click again for the oldest first.",
 };
 
 const buttons: Record<string, string> = {
@@ -190,7 +184,6 @@ const windows: Record<string, string> = {
   "beta tests log": "beta_tests.log. The beta programme, with a live count of the seats left.",
   "currently log":
     "currently.log. A status window. The last push line comes straight from GitHub, so it's as fresh as my commit history.",
-  work: "Work. My experience as a Finder list view. Click a column to sort, click a folder to open it.",
 };
 
 const dialogs: Record<string, string> = {
@@ -391,20 +384,26 @@ const entries: Entry[] = [
     },
   },
 
-  { match: "#workExperience button[aria-pressed]", text: byText(columns) },
   {
-    match: "#workExperience button[aria-expanded]",
-    text: (el) => {
-      const org = el.querySelector(".font-medium")?.textContent?.trim();
-      if (!org) return null;
-      const open = el.getAttribute("aria-expanded") === "true";
-      return `${org}. Click to ${open ? "close the folder" : "open the folder"} and see what I actually did there.`;
-    },
+    match: '[aria-label="Filter experience by field"] button',
+    text: byText({
+      all: "Shows both fields together, starting with my current work.",
+      robotics: "Follows my robotics work from Hidonix back to CSUN’s Intelligent Ground Vehicle.",
+      ios: "Shows the mobile apps I worked on at Hidonix and CSUN.",
+    }),
   },
-  { match: "#workExperience ul ul > li", text: "One document from that folder: a thing I actually did there." },
   {
-    match: "#workExperience p.text-center",
-    text: "The Finder's status line: how many places I've worked, and how long it's been since the first.",
+    match: "#workExperience .rover-trail",
+    text: "A pocket-sized Hido I. Scroll down to lay tracks or back up to retrace them.",
+  },
+  {
+    match: '[aria-label="Work photos"] button',
+    text: byLabel({
+      "view full photo": "Opens the full picture. Escape brings you back to the timeline.",
+      "show photo": "Selects this picture from the filmstrip.",
+      "previous photo": "Shows the previous picture. The left arrow works too.",
+      "next photo": "Shows the next picture. The right arrow works too.",
+    }),
   },
 
   { match: "dialog .btn-retro", text: byText(dialogButtons) },

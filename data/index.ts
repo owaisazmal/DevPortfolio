@@ -13,8 +13,8 @@ const mailto = (subject: string) =>
 
 export const navItems = [
   { name: "About", link: "#about" },
-  { name: "Projects", link: "#projects" },
   { name: "Experience", link: "#workExperience" },
+  { name: "Projects", link: "#projects" },
   { name: "Contact", link: "#contact" },
 ];
 
@@ -166,34 +166,199 @@ export const moreProjects: Project[] = [
   },
 ];
 
-export const workExperience = [
+export type WorkPhoto = {
+  src: string;
+  width: number;
+  height: number;
+  caption: string;
+  alt: string;
+  position?: string;
+  showFull?: boolean;
+};
+
+export type Job = {
+  id: string;
+  track: "Robotics" | "iOS";
+  org: string;
+  role: string;
+  date: string;
+  highlights: { lead: string; detail: string }[];
+  tools: string[];
+  photos: WorkPhoto[];
+};
+
+export const workExperience: Job[] = [
   {
-    id: 1,
-    org: "Hidonix.inc",
-    role: "Mobile Developer",
-    date: "Aug 2025 - Present",
-    desc: "Developed and maintained high-quality mobile applications using Swift and React Native.|Collaborated with design teams for responsive UI/UX implementation.|Led feature development, sprint planning, and code reviews.|Optimized app performance, integrated RESTful APIs, and maintained code quality.|Managed app releases and updates while contributing to technical architecture decisions.",
+    id: "hidonix-robotics",
+    track: "Robotics",
+    org: "Hidonix",
+    role: "Robotics Developer",
+    date: "Aug 2025 – Present",
+    highlights: [
+      {
+        lead: "Helped build Hido I and Hido II",
+        detail: "and enabled both rovers to navigate autonomously in simulation and on real hardware.",
+      },
+      {
+        lead: "Used ROS 2 (Robot Operating System 2)",
+        detail: "to send motion commands from the navigation software to each rover’s drive controls.",
+      },
+      {
+        lead: "Set up Hido II in Gazebo",
+        detail: "to test navigation commands on a virtual model of the rover before running them on hardware.",
+      },
+      {
+        lead: "Configured the NVIDIA Jetson",
+        detail: "as Hido II’s onboard computer so the rover could run its robotics software locally.",
+      },
+    ],
+    tools: ["ROS 2", "Gazebo", "NVIDIA Jetson"],
+    photos: [
+      {
+        src: "./experience/hido-i.webp",
+        width: 861,
+        height: 559,
+        caption: "Hido I · Design",
+        alt: "Hido I with six wheels, an articulated arm and a sensor on top",
+      },
+      {
+        src: "./experience/hidonix-rover.webp",
+        width: 480,
+        height: 639,
+        caption: "Hido I · Office",
+        alt: "Hido I with its arm raised beneath the Hidonix sign in the office",
+        showFull: true,
+      },
+      {
+        src: "./experience/hidonix-team.webp",
+        width: 1500,
+        height: 1125,
+        caption: "Hido II · Team",
+        alt: "The Hidonix team with three rovers in the lab",
+        position: "50% 82%",
+      },
+      {
+        src: "./experience/hidonix-booth.webp",
+        width: 800,
+        height: 533,
+        caption: "Hido II · Expo",
+        alt: "The Hidonix team gathered around Hido II at the exhibition booth",
+      },
+      {
+        src: "./experience/hidonix-lab.webp",
+        width: 901,
+        height: 1600,
+        caption: "Hido II · Lab",
+        alt: "A rover with a white articulated arm and a sensor on its chassis beside two 3D printers",
+        showFull: true,
+      },
+    ],
   },
   {
-    id: 2,
-    org: "CSU, Northridge",
-    role: "iOS Developer",
-    date: "Sep 2022 - Aug 2025",
-    desc: "Assisted in the development of a mobile app using Swift, enhancing interactivity.|Maintained and updated existing applications to improve functionality.|Implemented user interface designs using UIKit, Interface Builder, and SwiftUI, ensuring a seamless user experience.|Assisted in preparing technical documentation, including user guides and development manuals, to support application deployment and usage.",
+    id: "hidonix-ios",
+    track: "iOS",
+    org: "Hidonix",
+    role: "iOS & React Native Developer",
+    date: "Aug 2025 – Present",
+    highlights: [
+      {
+        lead: "Built Hido’s iPad control app",
+        detail: "so operators can drive the rover manually from an iPad.",
+      },
+      {
+        lead: "Implemented the communication bridge",
+        detail: "that relays driving commands from the iPad interface to Hido’s control software.",
+      },
+      {
+        lead: "Develop apps for ION in React Native",
+        detail: "and build native iOS features in Swift, working with designers to adapt layouts to different screen sizes.",
+      },
+      {
+        lead: "Integrate REST APIs",
+        detail: "so the mobile apps can exchange data with backend services through HTTP requests and responses.",
+      },
+      {
+        lead: "Lead sprint planning and code reviews",
+        detail: "for new features, tune app performance and manage releases and updates.",
+      },
+    ],
+    tools: ["Swift", "React Native", "REST APIs"],
+    photos: [
+      {
+        src: "./experience/hidonix-demo.webp",
+        width: 1125,
+        height: 1500,
+        caption: "Hido II · App demo",
+        alt: "Two presenters demonstrating the Hido controls on a large screen",
+        position: "50% 43%",
+      },
+    ],
   },
   {
-    id: 3,
-    org: "Project IGV",
+    id: "csun-igv",
+    track: "Robotics",
+    org: "CSUN · Project IGV",
     role: "Research Assistant",
-    date: "Aug 2024 - May 2025",
-    desc: "Developed software components using ROS1 to control autonomous ground vehicles.|Collaborated with the Intelligent Ground Vehicle team to implement algorithms for obstacle detection and navigation.",
+    date: "Aug 2024 – May 2025",
+    highlights: [
+      {
+        lead: "Wrote vehicle control software",
+        detail: "in ROS 1 (Robot Operating System) for CSUN’s autonomous Intelligent Ground Vehicle.",
+      },
+      {
+        lead: "Contributed to object detection algorithms",
+        detail: "that identified obstacles in the vehicle’s path during autonomous runs.",
+      },
+      {
+        lead: "Helped implement obstacle avoidance",
+        detail: "by using those detections to guide steering decisions and route the vehicle around obstacles.",
+      },
+    ],
+    tools: ["ROS 1", "Object detection", "Obstacle avoidance"],
+    photos: [
+      {
+        src: "./experience/igv-lab.webp",
+        width: 800,
+        height: 533,
+        caption: "CSUN · IGV lab",
+        alt: "The CSUN team standing behind their Intelligent Ground Vehicle in the engineering lab",
+      },
+      {
+        src: "./experience/igv-showcase.webp",
+        width: 1320,
+        height: 1477,
+        caption: "IGV · Showcase",
+        alt: "The IGV team with their vehicle and design poster at the CSUN engineering showcase",
+        position: "50% 36%",
+      },
+    ],
   },
   {
-    id: 4,
-    org: "AHC Tech",
-    role: "Jr. Java Developer",
-    date: "Aug 2020 - May 2021",
-    desc: "Involved in DevOps migration/automation processes for build and deploy systems.|Developed webpages using HTML5, CSS3, and JavaScript.|Tested applications on multiple devices to ensure compatibility standards.|Environment: AWS, Azure, Azure DevOps, Maven, Git, MS SQL, Java/J2EE Technologies.",
+    id: "csun-ios",
+    track: "iOS",
+    org: "CSU Northridge",
+    role: "Part-time iOS Developer",
+    date: "Sep 2022 – Aug 2025",
+    highlights: [
+      {
+        lead: "Developed and maintained iOS apps in Swift",
+        detail: "by adding interactive features and updating existing screens.",
+      },
+      {
+        lead: "Built UIKit interfaces in Interface Builder",
+        detail: "using Xcode’s visual editor to lay out controls and connect them to Swift code.",
+      },
+      {
+        lead: "Created SwiftUI views",
+        detail: "that update automatically when the app’s data changes, keeping the interface in sync with app state.",
+      },
+      {
+        lead: "Helped write deployment notes and user guides",
+        detail: "covering how to install the apps and use their features.",
+      },
+    ],
+    tools: ["Swift", "UIKit", "Interface Builder", "SwiftUI"],
+    photos: [],
   },
 ];
 

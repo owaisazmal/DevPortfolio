@@ -35,8 +35,8 @@ The whole site is a love letter to the classic Macintosh desktop (System 7), reb
 ### The work
 
 - **Phone preview**: The hero phone flips between a lock screen of notifications, a home screen of my apps (tap an icon for details) and a Messages thread.
+- **Experience**: A pixel Hido I follows the timeline as you scroll. Filter by Robotics or iOS and browse the Hidonix and CSUN photos with thumbnails, swipes or arrow keys.
 - **Projects**: Screenshots are dithered down to one bit and come into color on hover, or as you scroll past on a phone. Filter by iOS, Android or Web, and open a Get Info window for the full stack, with created and modified dates pulled live from GitHub.
-- **Experience**: My work history as a Finder list view, with sortable columns and folders that open to show what I did there.
 - **currently.log**: A status window showing my latest public push, straight from the GitHub API.
 - **Offers**: Pitch me an app idea on a fill-in-the-blanks stationery pad, or sign up for my beta programme through a mock installer, with a seat counter showing how many spots are left.
 - **Contact**: A System 7 alert box with a Regarding menu. Pick freelance, beta testing, an app idea or just saying hi, and OK opens the matching email, the pitch pad or the beta installer.

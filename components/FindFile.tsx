@@ -122,6 +122,16 @@ const index: Item[] = [
       run: () => scrollTo(item.link.slice(1)),
     }),
   ),
+  ...workExperience.map(
+    (job): Item => ({
+      id: `job:${job.id}`,
+      name: job.org,
+      kind: job.role,
+      where: "Experience",
+      glyph: "document",
+      run: () => emit("portfolio:job", job.id),
+    }),
+  ),
   ...[...projects, ...moreProjects].map(
     (project): Item => ({
       id: `project:${project.id}`,
@@ -130,16 +140,6 @@ const index: Item[] = [
       where: "Projects",
       glyph: "phone",
       run: () => emit("portfolio:project", project.id),
-    }),
-  ),
-  ...workExperience.map(
-    (job): Item => ({
-      id: `job:${job.id}`,
-      name: job.org,
-      kind: job.role,
-      where: "Experience",
-      glyph: "document",
-      run: () => scrollTo("workExperience"),
     }),
   ),
   ...commands.map(

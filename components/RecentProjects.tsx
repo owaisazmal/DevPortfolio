@@ -93,7 +93,7 @@ const RecentProjects = () => {
 
   return (
     <section id="projects" className="py-20 md:py-28">
-      <SectionHeading index="02" label="Projects">
+      <SectionHeading index="03" label="Projects">
         A small selection of <em className="text-steel">recent projects</em>.
       </SectionHeading>
 

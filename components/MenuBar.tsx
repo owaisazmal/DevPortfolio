@@ -337,7 +337,7 @@ const MenuBar = () => {
     <header ref={headerRef} className="fixed inset-x-0 top-0 z-50 border-b-2 border-ink bg-paper">
       <nav
         aria-label="Primary"
-        className="mx-auto flex h-12 max-w-6xl items-center gap-2 px-4 sm:gap-4 sm:px-6"
+        className="mx-auto flex h-12 max-w-6xl items-center gap-2 px-4 max-[349px]:gap-1 max-[349px]:px-1 sm:gap-4 sm:px-6"
       >
         <a href="#top" className="flex shrink-0 items-center gap-2.5" aria-label="Owais Khan, back to top">
           <img
