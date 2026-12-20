@@ -83,6 +83,18 @@ export const techLabel = (icon: string) => {
 
 export const projects: Project[] = [
   {
+    id: 7,
+    title: "OwlLuna - Handwritten Notes",
+    des: "A free notebook for iPad, iPhone and Mac. Write with Apple Pencil, mark up PDFs and turn your notes into flashcards.",
+    img: "./OwlLuna.png",
+    iconLists: ["./swift.svg", "./xcode.svg", "./apple.svg"],
+    link: "https://github.com/owaisazmal/OwlLuna",
+    kind: "iOS + iPadOS + macOS app",
+    repo: "owaisazmal/OwlLuna",
+    icon: "./owlluna-icon.png",
+    highlights: ["Handwriting search", "Audio playback synced with your writing", "Optional iCloud sync"],
+  },
+  {
     id: 1,
     title: "Rin - Monthly Planning",
     des: "A monthly planner with a radial habit tracker, home screen widgets and encrypted backups, built for iOS and Android.",
