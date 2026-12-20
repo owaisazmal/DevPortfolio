@@ -128,6 +128,9 @@ export const projects: Project[] = [
     kind: "iOS app",
     repo: "owaisazmal/Swift-Scribe",
   },
+];
+
+export const moreProjects: Project[] = [
   {
     id: 4,
     title: "Emotion Detector - Live",
@@ -139,9 +142,6 @@ export const projects: Project[] = [
     repo: "owaisazmal/Face-Detection",
     highlights: ["Real-time face detection in the browser", "Built on face-api.js and TensorFlow.js"],
   },
-];
-
-export const moreProjects: Project[] = [
   {
     id: 5,
     title: "Expense Tracker",

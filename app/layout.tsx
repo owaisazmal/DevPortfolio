@@ -21,7 +21,7 @@ const mono = IBM_Plex_Mono({
   variable: "--font-mono",
 });
 
-const bootScript = `(function(){var d=document.documentElement;d.setAttribute("data-js","");try{if(localStorage.getItem("theme")==="night")d.setAttribute("data-theme","night");var p=localStorage.getItem("pattern-css");if(p&&p.indexOf('url("data:image/svg+xml,')===0){d.style.setProperty("--desktop-pattern",p);d.style.setProperty("--desktop-size","16px 16px")}}catch(e){}})();`;
+const bootScript = `(function(){var d=document.documentElement;try{if(localStorage.getItem("theme")==="night")d.setAttribute("data-theme","night");var p=localStorage.getItem("pattern-css");if(p&&p.indexOf('url("data:image/svg+xml,')===0){d.style.setProperty("--desktop-pattern",p);d.style.setProperty("--desktop-size","16px 16px")}}catch(e){}})();`;
 
 export const metadata: Metadata = {
   title: "Owais Khan | Mobile Developer",

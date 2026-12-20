@@ -278,10 +278,6 @@
   .dither[data-state="ready"][data-reveal="true"] canvas {
     @apply opacity-0;
   }
-
-  [data-js] .dither[data-state="loading"] img {
-    @apply opacity-0;
-  }
 }
 
 @keyframes boot-crt {
