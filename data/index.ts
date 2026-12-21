@@ -241,8 +241,8 @@ export const workExperience: Job[] = [
         src: "./experience/hidonix-booth.webp",
         width: 800,
         height: 533,
-        caption: "Hido II · Expo",
-        alt: "The Hidonix team gathered around Hido II at the exhibition booth",
+        caption: "Hido I · Expo",
+        alt: "The Hidonix team gathered around Hido I at the exhibition booth",
       },
       {
         src: "./experience/hidonix-lab.webp",

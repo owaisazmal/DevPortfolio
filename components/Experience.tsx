@@ -38,7 +38,7 @@ const Experience = () => {
 
   return (
     <section id="workExperience" className="-scroll-mt-10 py-20 md:-scroll-mt-16 md:py-28">
-      <div className="mb-10 flex flex-wrap items-end justify-between gap-6 md:mb-16">
+      <div className="mb-12 flex flex-wrap items-end justify-between gap-6 md:mb-16">
         <SectionHeading index="02" label="Experience" className="mb-0 md:mb-0">
           My work <em className="text-steel">experience</em>.
         </SectionHeading>
@@ -79,8 +79,8 @@ const Experience = () => {
                 <div className={cn("contents min-w-0 md:block", !job.photos.length && "md:col-span-full md:max-w-2xl")}>
                   <div>
                     <p className="relative flex items-center gap-2 font-mono text-xs font-medium uppercase tracking-wider text-steel-deep">
-                      <span aria-hidden className="absolute -left-9 w-6 border-t-2 border-dashed border-steel sm:-left-16 sm:w-12 lg:-left-[5.5rem] lg:w-[4.5rem]" />
-                      <span aria-hidden className="h-2.5 w-2.5 border-2 border-ink bg-steel-light" />
+                      <span aria-hidden className="absolute right-full w-8 border-t border-steel/60 sm:w-14 lg:w-[4.5rem]" />
+                      <span aria-hidden className="rover-stop h-2.5 w-2.5 rounded-full border-2 border-paper bg-steel-deep ring-1 ring-steel" />
                       {job.date}
                     </p>
                     <h3 className="mt-3 font-serif text-4xl leading-tight lg:text-5xl">{job.org}</h3>

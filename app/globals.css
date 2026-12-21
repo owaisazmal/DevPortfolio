@@ -254,20 +254,46 @@
     background: rgb(76 76 73);
   }
 
-  .rover-trail::before,
-  .rover-trail::after {
-    content: "";
-    position: absolute;
-    inset: 0 29%;
-    border-inline: 2px dashed rgb(var(--steel) / 0.45);
+  #workExperience + #projects {
+    @apply pl-14 sm:pl-24 lg:pl-32;
   }
 
-  .rover-trail::after {
-    border: 0;
-    background: repeating-linear-gradient(rgb(var(--steel-deep)) 0 4px, transparent 4px 7px);
-    mask: linear-gradient(black, black) left / 22% 100% no-repeat,
-      linear-gradient(black, black) right / 22% 100% no-repeat;
-    clip-path: inset(0 0 calc(100% - var(--distance, 0px)));
+  .rover-anchor {
+    position: relative;
+    margin-inline: auto;
+    width: clamp(28px, 56%, 9.5svh);
+    height: 0;
+    z-index: 1;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .rover-anchor {
+      position: sticky;
+      top: 50%;
+    }
+  }
+
+  .rover-vehicle {
+    position: relative;
+    translate: 0 -50%;
+  }
+
+  /* Expose the moving chevrons only in the three rows of tires. */
+  .rover-wheels {
+    position: absolute;
+    inset: 0;
+    mask: linear-gradient(transparent 22%, black 22% 39%, transparent 39% 47%, black 47% 64%,
+      transparent 64% 72%, black 72% 89%, transparent 89%);
+  }
+
+  .rover-treads {
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 8'%3E%3Cpath d='M6 5l5-2 5 2M84 5l5-2 5 2' fill='none' stroke='%23fffde4' stroke-width='2.5'/%3E%3C/svg%3E") 0 0 / 100% 6.25% repeat-y;
+  }
+
+  [data-theme="night"] .rover-vehicle img {
+    filter: drop-shadow(0 0 1.5px rgb(var(--ink) / 0.85));
   }
 
   .ruler-ticks {

@@ -52,7 +52,11 @@ const WorkPhotos = ({ photos }: { photos: WorkPhoto[] }) => {
   );
 
   return (
-    <Window title={photo.caption} className="self-start max-[359px]:[&_.titlebar-stripes+span]:tracking-normal">
+    <Window
+      title={photo.caption}
+      animateEntrance={false}
+      className="self-start max-[359px]:[&_.titlebar-stripes+span]:tracking-normal"
+    >
       <div
         role="group"
         aria-label="Work photos"

@@ -20,6 +20,7 @@ type WindowProps = {
   title: string;
   titleAs?: "span" | "h3";
   tone?: keyof typeof tones;
+  animateEntrance?: boolean;
   className?: string;
   bodyClassName?: string;
   children: React.ReactNode;
@@ -29,6 +30,7 @@ export const Window = ({
   title,
   titleAs: Title = "span",
   tone = "white",
+  animateEntrance = true,
   className,
   bodyClassName,
   children,
@@ -102,7 +104,7 @@ export const Window = ({
   useEffect(() => {
     const outer = outerRef.current;
     const frame = frameRef.current;
-    if (!outer || !frame || reducedMotion()) return;
+    if (!animateEntrance || !outer || !frame || reducedMotion()) return;
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -122,7 +124,7 @@ export const Window = ({
       observer.disconnect();
       frame.style.visibility = "";
     };
-  }, [generation]);
+  }, [animateEntrance, generation]);
 
   useEffect(() => {
     const restart = () => setGeneration((value) => value + 1);
